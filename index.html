@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookmark Manager</title>
+
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/all.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/media.css">
+</head>
+
+<body>
+    <!-- Alert Layer Modal -->
+    <div class="layer-alert d-none" id="layerAlert">
+        <div class="alert-box">
+            <div class="alert-header">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                <h3>Site Name or Url is not valid</h3>
+            </div>
+            <div class="alert-body">
+                <p class="mb-3">Please follow the rules below:</p>
+                <ul class="rules-list">
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Site name must contain at least 3 characters
+                    </li>
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Site URL must be a valid one
+                    </li>
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Example: https://www.example.com
+                    </li>
+                </ul>
+            </div>
+            <div class="alert-footer">
+                <button class="btn btn-danger" id="closeBtn">
+                    <i class="bi bi-x-circle"></i> Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container my-5">
+        <div class="main-card">
+            <!-- Header -->
+            <div class="header-section text-center mb-5">
+                <h1 class="main-title">
+                    <i class="bi bi-bookmarks-fill"></i>
+                    Bookmark Manager
+                </h1>
+                <p class="subtitle">Save and organize your favorite websites</p>
+            </div>
+
+            <!-- Form Section -->
+            <div class="form-section mb-5">
+                <div class="row g-3">
+                    <div class="col-md-5">
+                        <label for="bookmarkName" class="form-label">
+                            <i class="bi bi-bookmark-star"></i> Site Name
+                        </label>
+                        <input type="text" class="form-control form-control-lg" id="bookmarkName"
+                            placeholder="Enter site name">
+                        <div class="valid-feedback">Looks good!</div>
+                        <div class="invalid-feedback">Site name must be at least 3 characters</div>
+                    </div>
+
+                    <div class="col-md-5">
+                        <label for="bookmarkURL" class="form-label">
+                            <i class="bi bi-link-45deg"></i> Site URL
+                        </label>
+                        <input type="text" class="form-control form-control-lg" id="bookmarkURL"
+                            placeholder="https://www.example.com">
+                        <div class="valid-feedback">Valid URL!</div>
+                        <div class="invalid-feedback">Please enter a valid URL</div>
+                    </div>
+
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button class="btn btn-primary btn-lg w-100" id="submitBtn">
+                            <i class="bi bi-plus-circle"></i> Submit
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table Section -->
+            <div class="table-section">
+                <h3 class="section-title text-center mb-4">
+                    <i class="bi bi-list-ul"></i> All Bookmarks
+                </h3>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th scope="col" class="text-center">#</th>
+                                <th scope="col">Website Name</th>
+                                <th scope="col" class="text-center">Visit</th>
+                                <th scope="col" class="text-center">Delete</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableContent">
+                            <!-- Data will be inserted here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+
+</html>
